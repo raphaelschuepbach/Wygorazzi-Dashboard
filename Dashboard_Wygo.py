@@ -103,16 +103,35 @@ st.markdown(
     }}
 
     /* Formularfelder an die dunkle Oberflaeche angleichen */
-    [data-baseweb="select"] > div {{
+    /* Auswahlfeld - alter Aufbau: [data-baseweb="select"] > div,
+       neuer Aufbau: [data-testid="stSelectbox"] [role="group"] */
+    [data-baseweb="select"] > div,
+    [data-testid="stSelectbox"] [role="group"] {{
       background:var(--flaeche) !important; border-color:var(--rand) !important;
-      border-radius:2px !important;
+      border-radius:2px !important; box-shadow:none !important;
     }}
     /* beim Ueberfahren und im Fokus die Textfarbe statt der Akzentfarbe von
        Streamlit */
-    [data-baseweb="select"] > div:hover {{border-color:var(--linie) !important;}}
-    [data-baseweb="select"] > div:focus-within {{border-color:var(--text) !important;}}
+    [data-baseweb="select"] > div:hover,
+    [data-testid="stSelectbox"] [role="group"]:hover {{border-color:var(--linie) !important;}}
+    [data-baseweb="select"] > div:focus-within,
+    [data-testid="stSelectbox"] [role="group"]:focus-within {{
+      border-color:var(--text) !important; outline:none !important;
+    }}
+    /* 16px im Feld: darunter zoomt das iPhone beim Antippen in die Seite */
+    [data-testid="stSelectbox"] input {{font-size:16px !important;}}
+    /* die aufgeklappte Liste */
     [data-baseweb="popover"] [data-baseweb="menu"],
-    [data-baseweb="popover"] ul[role="listbox"] {{border-radius:2px !important;}}
+    [data-baseweb="popover"] ul[role="listbox"],
+    [data-testid="stSelectboxVirtualDropdown"] {{border-radius:2px !important;}}
+    [data-testid="stSelectboxVirtualDropdown"] {{
+      background:var(--flaeche-hell) !important; border-color:var(--rand) !important;
+    }}
+    [data-testid="stSelectboxVirtualDropdown"] [role="option"] {{font-size:15px;}}
+    [data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover,
+    [data-testid="stSelectboxVirtualDropdown"] [role="option"][data-focused="true"] {{
+      background:var(--rand) !important;
+    }}
     label[data-testid="stWidgetLabel"] p {{
       font-family:var(--schmal); font-size:13px !important; font-weight:600 !important;
       letter-spacing:0.07em; text-transform:uppercase; color:var(--gedaempft) !important;
@@ -466,19 +485,26 @@ st.markdown(
     .line-card .subtle {{color:var(--gedaempft); font-style:italic;}}
 
     /* Reiter: schmal und versal, der aktive mit einer kraeftigen Linie in
-       der Textfarbe - nicht in der Akzentfarbe von Streamlit */
-    .stTabs [data-baseweb="tab-list"] {{gap:30px; border-bottom:1px solid var(--rand);}}
-    .stTabs [data-baseweb="tab"] {{
+       der Vereinsfarbe - nicht in der Akzentfarbe von Streamlit. Leiste und
+       Reiter heissen in beiden Fassungen [role="tablist"] und
+       [data-testid="stTab"]; nur die Marke des aktiven Reiters ist anders
+       gebaut (alt: eigenes Element, neu: ein Element im Reiter). */
+    .stTabs [role="tablist"] {{gap:30px; border-bottom:1px solid var(--rand);}}
+    /* die neue Fassung zeichnet ihre eigene Linie unter die Leiste - eine genuegt */
+    .stTabs [role="tablist"]::after {{display:none !important;}}
+    .stTabs [data-testid="stTab"] {{
       padding-left:0; padding-right:0; color:var(--gedaempft) !important;
     }}
-    .stTabs [data-baseweb="tab"] p {{
+    .stTabs [data-testid="stTab"] p {{
       font-family:var(--schmal); font-size:18px; font-weight:600;
       text-transform:uppercase; letter-spacing:.07em; color:inherit !important;
     }}
-    .stTabs [data-baseweb="tab"]:hover,
-    .stTabs [data-baseweb="tab"][aria-selected="true"] {{color:var(--text) !important;}}
-    .stTabs [data-baseweb="tab-highlight"] {{
+    .stTabs [data-testid="stTab"]:hover,
+    .stTabs [data-testid="stTab"][aria-selected="true"] {{color:var(--text) !important;}}
+    .stTabs [data-baseweb="tab-highlight"],
+    .stTabs [data-testid="stTab"] > div[data-rac] {{
       background:var(--akzent) !important; height:3px !important;
+      border-radius:0 !important;
     }}
     .stTabs [data-baseweb="tab-border"] {{background:transparent !important;}}
 
@@ -881,28 +907,42 @@ st.markdown(
 
     /* ---------- Umschalter (segmented control) ----------
        eckig, die aktive Wahl hell gefuellt - ohne die Akzentfarbe von
-       Streamlit */
-    [data-testid="stButtonGroup"] button[data-testid^="stBaseButton-segmented_control"] {{
+       Streamlit. Alter Aufbau: data-testid stBaseButton-segmented_control
+       (aktiv: ...Active); neuer Aufbau: data-variant="segmented_control"
+       (aktiv: aria-checked="true"). */
+    [data-testid="stButtonGroup"] button[data-testid^="stBaseButton-segmented_control"],
+    [data-testid="stButtonGroup"] button[data-variant="segmented_control"] {{
       border-radius:0 !important; border-color:var(--rand) !important;
       background:transparent !important; color:var(--gedaempft-hell) !important;
       box-shadow:none !important;
     }}
-    [data-testid="stButtonGroup"] button[data-testid^="stBaseButton-segmented_control"]:hover {{
+    [data-testid="stButtonGroup"] button[data-testid^="stBaseButton-segmented_control"]:hover,
+    [data-testid="stButtonGroup"] button[data-variant="segmented_control"]:hover {{
       border-color:var(--linie) !important; color:var(--text) !important;
     }}
     [data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"],
-    [data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"]:hover {{
+    [data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"]:hover,
+    [data-testid="stButtonGroup"] button[data-variant="segmented_control"][aria-checked="true"],
+    [data-testid="stButtonGroup"] button[data-variant="segmented_control"][aria-checked="true"]:hover {{
       background:var(--text) !important; border-color:var(--text) !important;
       color:var(--bg) !important;
     }}
     [data-testid="stButtonGroup"] button p {{
       font-size:14px; font-weight:500; color:inherit !important;
     }}
-    [data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"] p {{
+    [data-testid="stButtonGroup"] button[data-testid="stBaseButton-segmented_controlActive"] p,
+    [data-testid="stButtonGroup"] button[data-variant="segmented_control"][aria-checked="true"] p {{
       font-weight:600;
     }}
 
     /* ---------- Kleinteile von Streamlit ---------- */
+    /* Tastaturfokus: der Ring in neutralem Grau statt in der Akzentfarbe
+       von Streamlit (neuere Fassungen zeichnen ihn als Schatten) */
+    .stTabs [data-testid="stTab"]:focus-visible,
+    [data-testid="stButtonGroup"] button:focus-visible,
+    button[data-testid^="stBaseButton"]:focus-visible {{
+      box-shadow:0 0 0 2px var(--linie) !important; outline:none !important;
+    }}
     hr {{border-color:var(--rand) !important;}}
     [data-testid="stMarkdownContainer"] h3 {{
       font-family:var(--schmal); font-size:23px; font-weight:600;
@@ -974,8 +1014,8 @@ st.markdown(
           > [data-testid="stElementContainer"]:has(> video) {{padding:10px 10px;}}
 
         /* auf schmalen Bildschirmen weniger Abstand, damit alle Reiter passen */
-        .stTabs [data-baseweb="tab-list"] {{gap:16px;}}
-        .stTabs [data-baseweb="tab"] p {{font-size:16px; letter-spacing:.05em;}}
+        .stTabs [role="tablist"] {{gap:16px;}}
+        .stTabs [data-testid="stTab"] p {{font-size:16px; letter-spacing:.05em;}}
         h2 {{font-size:20px !important;}}
         h3 {{font-size:17px !important;}}
 
@@ -996,8 +1036,11 @@ st.markdown(
         .kachel {{padding:13px 14px 12px 14px;}}
         .k-wert {{font-size:36px;}}
         .rl-wrap table.rl th, .rl-wrap table.rl td {{padding:8px 5px;}}
-        /* schmale Spalten (T, A, P) breit genug fuer einen Finger */
-        .rl-wrap table.rl th.sortierbar {{min-width:30px; padding-top:10px; padding-bottom:10px;}}
+        /* die Koepfe hoch genug fuer einen Finger, aber nicht breiter als
+           die Zahlen darunter - sonst hat die Tabelle keinen Platz */
+        .rl-wrap table.rl th.sortierbar {{min-width:20px; padding-top:10px; padding-bottom:10px;}}
+        /* das Paar Tore : Gegentore hinter dem Plus-Minus rueckt naeher */
+        .rl-wrap table.rl .gr {{min-width:34px; margin-left:5px;}}
         .rl-wrap table.rl td.akt {{width:auto;}}
         /* breite Tabelle: seitlich schieben, der Name bleibt stehen */
         .rl-wrap table.rl.viel td.name, .rl-wrap table.rl.viel th.name {{
@@ -1052,6 +1095,11 @@ st.markdown(
         .vg-w {{grid-column:2;}}
         .vg-w small {{display:block; margin-left:0;}}
         .vg-s {{grid-column:1 / -1; margin:8px 24px 14px 24px;}}
+    }}
+    /* sehr schmale Geraete (iPhone SE, kleine Androids): die Zellen der
+       Tabellen ruecken noch etwas zusammen, damit die Rangliste Platz hat */
+    @media (max-width: 380px) {{
+        .rl-wrap table.rl th, .rl-wrap table.rl td {{padding-left:3px; padding-right:3px;}}
     }}
     </style>
     """,
@@ -1923,11 +1971,13 @@ def rangtabelle(zeilen, spalten, aktiv=None, erste="Spieler", rang=True,
         sortier, pfeil = "", ""
         if schalter and sp.get("sort"):
             klasse = (klasse + " sortierbar").strip()
-            sortier = (f" data-spalte='{_e(sp['sort'])}' data-umschalter='{_e(schalter)}'"
+            sortier = (f" data-wahl='{_e(sp['sort'])}' data-umschalter='{_e(schalter)}'"
                        " tabindex='0' role='button'")
             if sp["key"] == aktiv:
                 # der Pfeil steht vor dem Kuerzel: so bleibt es buendig ueber
                 # den Zahlen. Nach unten = absteigend, nach oben = aufsteigend.
+                # aria-sort liest auch das Skript: daran erkennt es die
+                # schon sortierte Spalte.
                 sortier += f" aria-sort='{'ascending' if aufsteigend else 'descending'}'"
                 pfeil = f"<i class='rl-pf{' auf' if aufsteigend else ''}'></i>"
         kopf.append(f"<th class='{klasse}'{hilfe}{sortier}>{pfeil}{_e(sp['kopf'])}</th>")
@@ -2056,9 +2106,10 @@ SORTIERUNG = {
     "Plus-Minus": "PlusMinus", "Strafen": "Strafen",
 }
 
-# Die uebrigen Zutaten des Game Score stehen mit in der Rangliste, wo sie
-# erfasst sind: so sieht man in einer Zeile, woraus die Zahl entsteht.
-# Anzeige im Schalter -> (Spalte, Kuerzel im Tabellenkopf, Wort in der Legende)
+# Die uebrigen gezaehlten Aktionen. In der Tabelle der Linien sind es Spalten;
+# in der Rangliste der Spieler standen sie frueher ebenfalls - dort hat jede
+# jetzt eine eigene Karte (anzahlliste).
+# Anzeige -> (Spalte, Kuerzel im Tabellenkopf, Wort in der Legende)
 RANGLISTE_ZUSATZ = {
     "Schüsse": (SPALTE_SCHUESSE, "Sch", "Schüsse"),
     "Schüsse aufs Tor": (SPALTE_SAT, "SaT", "Schüsse aufs Tor"),
@@ -2086,9 +2137,9 @@ def rangliste_zusatz(df_in):
 def spieler_rangliste(df_in, sortiert="Punkte", mit_einsaetzen=True, schalter=None,
                       aufsteigend=False):
     """Die Rangliste als eine Tabelle: Einsaetze, Tore, Assists, Punkte,
-    Plus-Minus und Strafen - dazu, wo erfasst, Schuesse, Blocks und
-    Ballwerte, also alles, woraus der Game Score gerechnet wird. Sortiert
-    nach der gewaehlten Spalte, darunter die Legende der Kuerzel.
+    Plus-Minus und Strafen. Sortiert nach der gewaehlten Spalte, darunter
+    die Legende der Kuerzel. Schuesse, Blocks und Ballwerte stehen nicht
+    hier, sondern je in einer eigenen Karte darunter (anzahlliste).
 
     schalter: Schluessel des Umschalters, den die Spaltenkoepfe bedienen.
     aufsteigend kehrt die Reihenfolge um (kleinster Wert zuoberst)."""
@@ -2101,14 +2152,7 @@ def spieler_rangliste(df_in, sortiert="Punkte", mit_einsaetzen=True, schalter=No
     summe = d.groupby("Name")[["T", "A", "Punkte", "Plus", "Minus",
                                "PlusMinus", "Strafen"]].sum()
     summe["Sp"] = einsaetze.reindex(summe.index).fillna(0).astype(int)
-    # Schuesse, Blocks und Ballwerte nur aus Einsaetzen im Feld - wie in den
-    # Karten darunter und im Game Score: beim Torhueter bedeutet Block
-    # Paraden. Wer nur im Tor stand, bekommt dort einen Strich statt einer Zahl.
-    zusatz = rangliste_zusatz(d)
-    feld = nur_feldspieler(d)
-    for spalte, _kopf, _wort in zusatz.values():
-        summe[spalte] = feld.groupby("Name")[spalte].sum().reindex(summe.index)
-    wahl = {**SORTIERUNG, **{anzeige: e[0] for anzeige, e in zusatz.items()}}
+    wahl = dict(SORTIERUNG)
     schluessel = wahl.get(sortiert, "Punkte")
     # Gleichstand: erst die Punkte, dann der Name - sonst springt die
     # Reihenfolge von Aufruf zu Aufruf. Zeilen ohne Wert stehen in beiden
@@ -2127,8 +2171,6 @@ def spieler_rangliste(df_in, sortiert="Punkte", mit_einsaetzen=True, schalter=No
             # waehrend der Spieler auf dem Feld stand
             "PlusMinus_zusatz": gut_schlecht(r["Plus"], r["Minus"]),
         }
-        for spalte, _kopf, _wort in zusatz.values():
-            zeile[spalte] = None if pd.isna(r[spalte]) else r[spalte]
         zeilen.append(zeile)
     spalten = []
     if mit_einsaetzen:
@@ -2142,16 +2184,15 @@ def spieler_rangliste(df_in, sortiert="Punkte", mit_einsaetzen=True, schalter=No
              hilfe="Tore minus Gegentore, während der Spieler auf dem Feld stand"),
         dict(key="Strafen", kopf="Str", hilfe="Strafen", wort="Strafen"),
     ]
-    spalten += [dict(key=spalte, kopf=kopf, hilfe=wort[:1].upper() + wort[1:],
-                     wort=wort, leer="–")
-                for spalte, kopf, wort in zusatz.values()]
     # jede Spalte, nach der sich sortieren laesst, kennt ihre Wahl im Umschalter
     wahl_von = {spalte: anzeige for anzeige, spalte in wahl.items()}
     for sp in spalten:
         sp["sort"] = wahl_von.get(sp["key"])
-    # nur Zahlen, kein Balken: bei elf Spalten lenkt er mehr ab, als er zeigt
+    # nur Zahlen, kein Balken: so hat der User die Tabelle gewollt
+    # viel=True: reicht der Platz am Handy nicht, laesst sich die Tabelle
+    # seitlich schieben und der Name bleibt stehen
     tabelle = rangtabelle(zeilen, spalten, aktiv=schluessel, balken=False,
-                          schalter=schalter, aufsteigend=aufsteigend)
+                          schalter=schalter, aufsteigend=aufsteigend, viel=True)
     if tabelle is None:
         return None
     # Die Kuerzel stehen ausgeschrieben unter der Tabelle - am Handy gibt es
@@ -2159,6 +2200,29 @@ def spieler_rangliste(df_in, sortiert="Punkte", mit_einsaetzen=True, schalter=No
     legende = " · ".join(f"<span><b>{_e(sp['kopf'])}</b>{_e(sp['wort'])}</span>"
                          for sp in spalten)
     return Html(f"{tabelle}<div class='rl-leg'>{legende}</div>")
+
+
+def anzahlliste(df_in, spalte):
+    """Eine gezaehlte Aktion je Feldspieler als Balkenliste, die meisten
+    zuoberst - Schuesse, Schuesse aufs Tor, Blocks, Balleroberungen,
+    Ballverluste.
+
+    Gezaehlt wird nur aus Einsaetzen im Feld: beim Torhueter bedeutet Block
+    Paraden. Ist die Aktion in der Auswahl gar nicht erfasst (alles null),
+    gibt es keine Liste - die Karte entfaellt dann.
+    """
+    if df_in is None or df_in.empty or spalte not in df_in.columns:
+        return None
+    feld = nur_feldspieler(df_in)
+    if feld.empty:
+        return None
+    summe = (pd.to_numeric(feld[spalte], errors="coerce").fillna(0)
+             .groupby(feld["Name"]).sum())
+    if float(summe.sum()) <= 0:
+        return None
+    # bei Gleichstand nach dem Namen, damit die Reihenfolge nicht springt
+    reihen = sorted(summe.items(), key=lambda x: (-float(x[1]), str(x[0])))
+    return balkenliste([(name, float(wert), "") for name, wert in reihen])
 
 
 def quotenliste(df_in, zaehler, nenner, ohne_torhueter=True, teiler=1,
@@ -2620,36 +2684,36 @@ def auswahl_schalter(titel, optionen, schluessel, vorgabe, on_change=None):
 
 
 # Ein Klick, ein Tipp oder die Eingabetaste auf einem Spaltenkopf mit
-# data-spalte bedient den Umschalter data-umschalter: eine andere Spalte wird
+# data-wahl bedient den Umschalter data-umschalter: eine andere Spalte wird
 # dort gewaehlt, bei der schon sortierten Spalte wird der Knopf "umkehren"
-# gedrueckt. Der Zuhoerer haengt am Dokument: so gilt er auch fuer Tabellen,
-# die Streamlit nach einem Neuladen frisch zeichnet. Er wird nur einmal
-# eingerichtet. (Die Namen der Attribute sind andere als in der ersten
-# Fassung, damit ein noch offener Zuhoerer von damals nicht mitdrueckt.)
+# gedrueckt. Welche Spalte schon sortiert ist, steht an der Tabelle selbst
+# (aria-sort) - nicht am Umschalter: wie Streamlit dessen aktiven Knopf
+# auszeichnet, aendert sich von Version zu Version. Der Zuhoerer haengt am
+# Dokument: so gilt er auch fuer Tabellen, die Streamlit nach einem Neuladen
+# frisch zeichnet. Er wird nur einmal eingerichtet.
 KOPFSORTIERUNG_SKRIPT = """<span class='kopf-bruecke'></span>
 <script>
 (function () {
-  if (window.__wygoKopfsortierung2) { return; }
-  window.__wygoKopfsortierung2 = true;
+  if (window.__wygoKopfsortierung3) { return; }
+  window.__wygoKopfsortierung3 = true;
   function ausloesen(ziel) {
-    var kopf = ziel && ziel.closest ? ziel.closest('th[data-spalte]') : null;
+    var kopf = ziel && ziel.closest ? ziel.closest('th[data-wahl]') : null;
     if (!kopf) { return false; }
     var schluessel = kopf.getAttribute('data-umschalter');
+    if (kopf.hasAttribute('aria-sort')) {
+      // die schon sortierte Spalte: Reihenfolge umkehren
+      var um = document.querySelector('.st-key-' + schluessel + '_umkehren button');
+      if (um) { um.click(); }
+      return !!um;
+    }
+    // eine andere Spalte: im Umschalter den Knopf mit ihrem Namen druecken
     var feld = document.querySelector('.st-key-' + schluessel);
     if (!feld) { return false; }
-    var wahl = kopf.getAttribute('data-spalte');
+    var wahl = kopf.getAttribute('data-wahl');
     var knoepfe = feld.querySelectorAll('button');
     for (var i = 0; i < knoepfe.length; i++) {
       if (knoepfe[i].textContent.trim() === wahl) {
-        if ((knoepfe[i].getAttribute('data-testid') || '').indexOf('Active') < 0) {
-          // eine andere Spalte: dorthin wechseln
-          knoepfe[i].click();
-        } else {
-          // die schon sortierte Spalte: Reihenfolge umkehren. Den Knopf der
-          // Spalte selbst nicht noch einmal druecken - das waehlte sie ab.
-          var um = document.querySelector('.st-key-' + schluessel + '_umkehren button');
-          if (um) { um.click(); }
-        }
+        knoepfe[i].click();
         return true;
       }
     }
@@ -2716,14 +2780,12 @@ def tab_pro_spieler(df_in, zeige_gespielt=False, spiele=None):
     # Sortieren laesst sich nach jeder Spalte der Tabelle - ueber ihren
     # Spaltenkopf, beim zweiten Tipp in der anderen Richtung. Umschalter und
     # Knopf "umkehren" halten nur noch die Wahl fest und sind ausgeblendet.
-    # Eine Wahl, die es in dieser Auswahl nicht gibt (Saison ohne Schuesse
-    # und Ballwerte, Einsaetze im einzelnen Spiel), faellt auf die Punkte
-    # zurueck.
-    zusatz = rangliste_zusatz(punkte)
+    # Eine Wahl, die es in dieser Auswahl nicht gibt (Einsaetze im einzelnen
+    # Spiel), faellt auf die Punkte zurueck.
     ueber_kopf = kopfsortierung("spieler_sortierung")
     sortiert = auswahl_schalter(
         "Rangliste sortiert nach",
-        [wahl for wahl in SORTIERUNG if mehrere or wahl != "Einsätze"] + list(zusatz),
+        [wahl for wahl in SORTIERUNG if mehrere or wahl != "Einsätze"],
         "spieler_sortierung", "Punkte")
     aufsteigend = sortierrichtung("spieler_sortierung", sortiert)
     erweitert = hat_erweiterte_daten(df_in)
@@ -2735,19 +2797,31 @@ def tab_pro_spieler(df_in, zeige_gespielt=False, spiele=None):
                           aufsteigend=aufsteigend),
         unter=f"Sortiert nach {sortiert}" + (", aufsteigend" if aufsteigend else ""),
         breit=True)]
-    # Schuesse, Blocks, Balleroberungen und Ballverluste stehen als Zahlen in
-    # der Rangliste - eigene Karten dafuer gibt es nicht mehr.
+    # Schuesse, Schuesse aufs Tor, Blocks, Balleroberungen und Ballverluste
+    # standen als Spalten in der Rangliste. Jetzt hat jede ihre eigene Karte
+    # mit der Summe je Spieler - in dieser Folge: erst der Abschluss (Anzahl,
+    # dann die beiden Quoten), dann der Ball, dann Blocks und Bullys.
     if erweitert:
         eintraege += [
+            _eintrag_html("Schüsse", anzahlliste(stamm, SPALTE_SCHUESSE),
+                          unter="Alle Abschlüsse"),
+            _eintrag_html("Torschüsse", anzahlliste(stamm, SPALTE_SAT),
+                          unter="Schüsse, die aufs Tor kamen"),
             _eintrag_html("Schüsse aufs Tor",
                           quotenliste(stamm, SPALTE_SAT, SPALTE_SCHUESSE),
                           unter="Anteil der Schüsse, die aufs Tor kamen"),
             _eintrag_html("Torquote", quotenliste(stamm, "T", SPALTE_SAT),
                           unter="Tore aus den Schüssen aufs Tor"),
-            # Ballverluste sind erst teilweise erfasst - ohne Zahlen entfaellt
-            # die Karte
+            _eintrag_html("Balleroberungen", anzahlliste(stamm, SPALTE_BALLEROBERUNG),
+                          unter="Eroberte Bälle"),
+            # Ballverluste sind erst teilweise erfasst - ohne Zahlen entfallen
+            # diese Karte und die Bilanz
+            _eintrag_html("Ballverluste", anzahlliste(stamm, SPALTE_BALLVERLUST),
+                          unter="Verlorene Bälle"),
             _eintrag_html("Ballgewinn und Ballverlust", ballbilanzliste(stamm),
-                          unter="Balleroberungen minus Ballverluste"),
+                          unter="Balleroberungen minus Ballverluste", breit=True),
+            _eintrag_html("Blocks", anzahlliste(stamm, SPALTE_BLOCK),
+                          unter="Geblockte Schüsse des Gegners"),
         ]
     eintraege.append(_eintrag_html(
         "Bully-Gewinnquote", quotenliste(stamm, "Bully-Plus", "Bully-Gesamt"),
