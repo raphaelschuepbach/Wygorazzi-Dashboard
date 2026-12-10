@@ -1151,6 +1151,30 @@ else:
                                       "Gegner aufs Tor gehalten", "Gegner daneben"])
 
 # ---------------------------
+# Ein Spieler in mehreren Linien im selben Spiel
+# ---------------------------
+# Wechselt ein Spieler waehrend eines Spiels die Linie, steht er in der
+# Spielerdatei mehrmals: einmal unter seinem Namen und fuer jede weitere Linie
+# mit einer Ziffer dahinter (D.Geissbühler in Linie 2, D.Geissbühler1 in
+# Linie 3). Jede Zeile behaelt ihre Linie - die Linienwerte rechnen weiter
+# Zeile fuer Zeile. Alles, was den Spieler betrifft (Rangliste, Karten, Game
+# Score, Einsaetze, Tore und Assists), laeuft unter dem Namen ohne Ziffer
+# zusammen; das Spiel zaehlt fuer ihn als ein Einsatz.
+def grundname(name):
+    """'D.Geissbühler1' -> 'D.Geissbühler'. Alles andere bleibt, wie es ist."""
+    if not isinstance(name, str):
+        return name
+    ohne = re.sub(r"\s*\d+\s*$", "", name)
+    return ohne if ohne.strip() else name
+
+
+if "Name" in df.columns:
+    df["Name"] = df["Name"].map(grundname)
+for _spalte in ("Spieler", "Assist"):
+    if _spalte in tore.columns:
+        tore[_spalte] = tore[_spalte].map(grundname)
+
+# ---------------------------
 # Clean column names (trim spaces) and normalize
 # ---------------------------
 wygo.columns = wygo.columns.str.strip()
@@ -2225,20 +2249,27 @@ def anzahlliste(df_in, spalte):
     return balkenliste([(name, float(wert), "") for name, wert in reihen])
 
 
+# Wer ein einziges Bully spielt und es gewinnt, stuende mit 100 % zuoberst.
+# Darum wird in der Bullyquote nur gefuehrt, wer in der Auswahl mindestens so
+# viele Bullys gespielt hat - in der Karte und in der Spielerkarte.
+MIN_BULLYS = 4
+
+
 def quotenliste(df_in, zaehler, nenner, ohne_torhueter=True, teiler=1,
-                gruppe="Name", sortieren=True, wort="von"):
+                gruppe="Name", sortieren=True, wort="von", mindestens=1):
     """Quote je Zeile als Meter: Fuellung, Prozent und die Zahlen dahinter.
 
     Wer keinen einzigen Versuch hat, fehlt - eine Quote aus null Versuchen
-    ist keine Null, sondern nichts. `teiler` rechnet Spielermarkierungen in
-    Situationen um (im Powerplay sind je Situation 3 Spieler markiert).
+    ist keine Null, sondern nichts. Mit `mindestens` fehlt auch, wer weniger
+    Versuche hat. `teiler` rechnet Spielermarkierungen in Situationen um (im
+    Powerplay sind je Situation 3 Spieler markiert).
     """
     d = nur_feldspieler(df_in) if ohne_torhueter else df_in
     if (d is None or d.empty or zaehler not in d.columns
             or nenner not in d.columns):
         return None
     agg = d.groupby(gruppe)[[zaehler, nenner]].sum()
-    agg = agg[agg[nenner] > 0]
+    agg = agg[(agg[nenner] > 0) & (agg[nenner] >= mindestens)]
     if agg.empty:
         return None
     agg["Quote"] = 100 * agg[zaehler] / agg[nenner]
@@ -2824,8 +2855,9 @@ def tab_pro_spieler(df_in, zeige_gespielt=False, spiele=None):
                           unter="Geblockte Schüsse des Gegners"),
         ]
     eintraege.append(_eintrag_html(
-        "Bully-Gewinnquote", quotenliste(stamm, "Bully-Plus", "Bully-Gesamt"),
-        unter="Gewonnene von allen gespielten Bullys"))
+        "Bully-Gewinnquote",
+        quotenliste(stamm, "Bully-Plus", "Bully-Gesamt", mindestens=MIN_BULLYS),
+        unter=f"Gewonnene von allen gespielten Bullys, ab {MIN_BULLYS} Bullys"))
     if erweitert:
         eintraege.append(_eintrag_html(
             "Torhüter-Fangquote", torhueterliste(df_in, mit_schnitt=mehrere),
@@ -3779,7 +3811,10 @@ def spieler_kennzahlen(df_in):
             werte[anzeige] = oben.astype(float)
         elif nenner in d.columns:
             unten = d.groupby("Name")[nenner].sum()
-            werte[anzeige] = 100 * oben / unten.where(unten > 0)
+            # die Bullyquote gilt erst ab MIN_BULLYS Bullys - wie in der Karte
+            mindestens = MIN_BULLYS if nenner == "Bully-Gesamt" else 1
+            werte[anzeige] = 100 * oben / unten.where(
+                (unten > 0) & (unten >= mindestens))
     if not werte:
         return pd.DataFrame()
     tabelle = pd.DataFrame(werte)
@@ -4742,7 +4777,10 @@ if selected_match_id is not None:
         # Namen sichtbar zusammen
         _felder = []
         for linie in ["1", "2", "3"]:
-            players = df_for_plots[df_for_plots["Linie"].astype(str) == str(linie)]["Name"].tolist()
+            # wer in mehreren Linien gespielt hat, steht in jeder davon -
+            # in derselben Linie aber nur einmal
+            players = list(dict.fromkeys(
+                df_for_plots[df_for_plots["Linie"].astype(str) == str(linie)]["Name"].tolist()))
             _namen = ("".join(f"<div class='player-name'>{_e(p)}</div>" for p in players)
                       or "<div class='subtle'>Keine Spieler</div>")
             _felder.append(f"<div class='line-card'><strong>Linie {linie}</strong>{_namen}</div>")

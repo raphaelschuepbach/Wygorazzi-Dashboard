@@ -1,0 +1,253 @@
+{
+ "quelle": "Abgelesen am 2026-12-01 aus Bildschirmfotos der Spielberichte (Match facts) auf myapp.swissunihockey.ch",
+ "liga": "2. Liga KF Männer Liga Gruppe 3 2026/27",
+ "runde": 2,
+ "datum": "2026-10-04",
+ "ort": "Turnhalle G, Merenschwand",
+ "veranstalter": "R.Z. Merenschwand",
+ "hinweis": "tore: [Zeit, Stand Heim-Gast, Seite (h = Heim, g = Gast), Torschuetze, Assist, Zusatz]. Zusatz wie in der App: PP = Powerplay, EN = leeres Tor, WG und ESH unveraendert uebernommen. Die Zeit 20:00 im Spiel 117716 ist ein Platzhalter. Rueckennummern wechseln teils von Spiel zu Spiel (Robin Gretener 21 und 77, Alder 30 und 28). Bei Wehntal Regensdorf gibt es zwei Joc: Martin 21 und Nicolas 24.",
+ "spiele": [
+  {
+   "id": 117716,
+   "zeit": "09:00",
+   "heim": "STV Spreitenbach",
+   "gast": "Unihockey TV Grosswangen",
+   "resultat": [5, 4],
+   "schiedsrichter": "Roger Gilomen",
+   "tore": [
+    ["09:26", "1-0", "h", "Luca Ardüser", "", ""],
+    ["13:38", "2-0", "h", "Luca Ardüser", "46. Sanchi", ""],
+    ["20:00", "3-0", "h", "21. Lukas Zweifel", "25. Meier", ""],
+    ["20:00", "3-1", "g", "46. Kilian Hodel", "34. Lampart", ""],
+    ["20:00", "4-1", "h", "4. Marius Zurkinden", "11. Estermann", ""],
+    ["20:00", "4-2", "g", "34. Tim Lampart", "46. Hodel", ""],
+    ["20:00", "5-2", "h", "11. Rafael Estermann", "", ""],
+    ["20:00", "5-3", "g", "34. Tim Lampart", "46. Hodel", ""],
+    ["20:00", "5-4", "g", "19. Gian Christen", "34. Lampart", ""]
+   ]
+  },
+  {
+   "id": 117717,
+   "zeit": "09:55",
+   "heim": "UHC Pinguin Schötz",
+   "gast": "UHC Wygorazzi Wyssachen",
+   "resultat": [7, 2],
+   "schiedsrichter": "Sarina Guggiana",
+   "strafen": [
+    ["31:00", "g", "42. Fabian Baschung", "Pushing, 2 min"]
+   ],
+   "tore": [
+    ["08:51", "1-0", "h", "51. Joël Kaufmann", "", ""],
+    ["18:17", "1-1", "g", "17. Raphael Schüpbach", "", ""],
+    ["20:49", "2-1", "h", "30. Mischa Walthert", "", ""],
+    ["22:45", "3-1", "h", "4. Lukas Renggli", "", ""],
+    ["29:56", "3-2", "g", "88. Lukas Leuenberger", "", ""],
+    ["32:30", "4-2", "h", "30. Mischa Walthert", "51. Kaufmann", ""],
+    ["35:10", "5-2", "h", "10. Adrian Kronenberg", "54. Kaufmann", ""],
+    ["35:57", "6-2", "h", "54. Janis Kaufmann", "18. Setz", ""],
+    ["40:00", "7-2", "h", "54. Janis Kaufmann", "47. Meyer", ""]
+   ]
+  },
+  {
+   "id": 117718,
+   "zeit": "10:50",
+   "heim": "STV Spreitenbach",
+   "gast": "R.Z. Merenschwand",
+   "resultat": [4, 4],
+   "schiedsrichter": "Roger Gilomen",
+   "tore": [
+    ["07:26", "0-1", "g", "99. Julian Niederberger", "", ""],
+    ["08:01", "0-2", "g", "10. Tobias Stierli", "7. Gürber", ""],
+    ["10:36", "0-3", "g", "99. Julian Niederberger", "27. Meier", ""],
+    ["12:02", "1-3", "h", "46. Simone Sanchi", "Ardüser", ""],
+    ["22:35", "1-4", "g", "21. Luca Bosio", "7. Gürber", ""],
+    ["27:30", "2-4", "h", "21. Lukas Zweifel", "", ""],
+    ["33:39", "3-4", "h", "25. Cyrill Meier", "", ""],
+    ["38:17", "4-4", "h", "14. Mike Wegmann", "21. Zweifel", ""]
+   ]
+  },
+  {
+   "id": 117719,
+   "zeit": "11:45",
+   "heim": "UHC Pinguin Schötz",
+   "gast": "Unihockey TV Grosswangen",
+   "resultat": [11, 3],
+   "schiedsrichter": "Patrick Altermatt",
+   "strafen": [
+    ["00:21", "g", "34. Tim Lampart", "Play without a stick, 2 min"],
+    ["31:27", "h", "18. Jascha Setz", "Hit, 2 min"],
+    ["38:42", "g", "46. Kilian Hodel", "Pushing, 2 min"]
+   ],
+   "tore": [
+    ["02:01", "1-0", "h", "51. Joël Kaufmann", "30. Walthert", "PP"],
+    ["02:30", "2-0", "h", "51. Joël Kaufmann", "83. Leupi", ""],
+    ["04:20", "3-0", "h", "47. Ueli Meyer", "", ""],
+    ["07:41", "4-0", "h", "83. Marvin Leupi", "51. Kaufmann", ""],
+    ["12:31", "5-0", "h", "47. Ueli Meyer", "10. Kronenberg", ""],
+    ["16:30", "6-0", "h", "30. Mischa Walthert", "7. Wiss", ""],
+    ["22:33", "7-0", "h", "6. Luca Walthert", "", "EN"],
+    ["23:34", "7-1", "g", "46. Kilian Hodel", "34. Lampart", ""],
+    ["25:38", "7-2", "g", "34. Tim Lampart", "46. Hodel", ""],
+    ["27:00", "8-2", "h", "4. Lukas Renggli", "", ""],
+    ["34:52", "8-3", "g", "46. Kilian Hodel", "17. Lagler", "WG"],
+    ["35:28", "9-3", "h", "6. Luca Walthert", "", "EN"],
+    ["39:44", "10-3", "h", "51. Joël Kaufmann", "30. Walthert", "PP"],
+    ["40:00", "11-3", "h", "4. Lukas Renggli", "", "EN"]
+   ]
+  },
+  {
+   "id": 117720,
+   "zeit": "12:40",
+   "heim": "UHC Wygorazzi Wyssachen",
+   "gast": "White Horse Lengnau",
+   "resultat": [5, 7],
+   "schiedsrichter": "Sarina Guggiana",
+   "strafen": [
+    ["37:10", "g", "9. Julian Müller", "Protesting referee decision, 2 min"]
+   ],
+   "tore": [
+    ["10:05", "1-0", "h", "32. Nils Nyffenegger", "17. Schüpbach", ""],
+    ["10:40", "2-0", "h", "88. Lukas Leuenberger", "", ""],
+    ["12:16", "3-0", "h", "17. Raphael Schüpbach", "32. Nyffenegger", ""],
+    ["14:16", "3-1", "g", "9. Julian Müller", "66. Laube", ""],
+    ["23:55", "3-2", "g", "10. Daniel Heule", "11. Müller", ""],
+    ["25:30", "4-2", "h", "8. Beat Lüthi", "17. Schüpbach", ""],
+    ["26:41", "5-2", "h", "88. Lukas Leuenberger", "43. Loosli", ""],
+    ["27:11", "5-3", "g", "22. Roger Spaltenstein", "", ""],
+    ["30:25", "5-4", "g", "9. Julian Müller", "42. Müller", ""],
+    ["38:13", "5-5", "g", "11. Valentin Müller", "", "ESH"],
+    ["39:36", "5-6", "g", "9. Julian Müller", "22. Spaltenstein", ""],
+    ["39:55", "5-7", "g", "9. Julian Müller", "", "EN"]
+   ]
+  },
+  {
+   "id": 117721,
+   "zeit": "13:35",
+   "heim": "Richenthal Cannibals",
+   "gast": "R.Z. Merenschwand",
+   "resultat": [11, 7],
+   "schiedsrichter": "Patrick Altermatt",
+   "tore": [
+    ["03:50", "1-0", "h", "5. Janosch Müller", "13. Schärli", ""],
+    ["05:21", "1-1", "g", "21. Luca Bosio", "", ""],
+    ["06:04", "2-1", "h", "13. Emmanuel Schärli", "5. Müller", ""],
+    ["11:51", "2-2", "g", "10. Tobias Stierli", "99. Niederberger", ""],
+    ["12:41", "3-2", "h", "19. Simon Wigger", "15. Bucher", ""],
+    ["13:50", "4-2", "h", "11. André Häberli", "7. Jodl", ""],
+    ["14:27", "5-2", "h", "9. Virgile Eggerschwiler", "5. Müller", ""],
+    ["16:00", "5-3", "g", "99. Julian Niederberger", "59. Bachmann", ""],
+    ["16:49", "6-3", "h", "5. Janosch Müller", "", ""],
+    ["18:52", "7-3", "h", "5. Janosch Müller", "13. Schärli", ""],
+    ["23:31", "8-3", "h", "19. Simon Wigger", "9. Eggerschwiler", ""],
+    ["26:51", "8-4", "g", "99. Julian Niederberger", "21. Bosio", "WG"],
+    ["27:35", "9-4", "h", "11. André Häberli", "6. Siegrist", ""],
+    ["29:52", "9-5", "g", "27. Robin Meier", "21. Bosio", "WG"],
+    ["31:12", "9-6", "g", "21. Luca Bosio", "10. Stierli", "WG"],
+    ["32:35", "9-7", "g", "99. Julian Niederberger", "27. Meier", ""],
+    ["35:05", "10-7", "h", "5. Janosch Müller", "95. Purtschert", "EN"],
+    ["39:20", "11-7", "h", "9. Virgile Eggerschwiler", "", "EN"]
+   ]
+  },
+  {
+   "id": 117722,
+   "zeit": "14:30",
+   "heim": "TV Mellingen",
+   "gast": "UH Vallemaggia",
+   "resultat": [4, 11],
+   "schiedsrichter": "Jonas Egger",
+   "tore": [
+    ["05:22", "0-1", "g", "37. Abram Maddalena", "", ""],
+    ["06:50", "0-2", "g", "33. Riccardo Stegmüller", "4. Maddalena", ""],
+    ["08:05", "1-2", "h", "6. Tobias Jenni", "25. Wüst", ""],
+    ["09:00", "1-3", "g", "7. Gioele Maddalena", "33. Stegmüller", ""],
+    ["11:48", "2-3", "h", "21. Robin Gretener", "30. Alder", ""],
+    ["12:39", "3-3", "h", "11. Christian Frei", "", ""],
+    ["17:25", "3-4", "g", "4. Elia Maddalena", "", ""],
+    ["21:11", "3-5", "g", "33. Riccardo Stegmüller", "", ""],
+    ["23:01", "3-6", "g", "7. Gioele Maddalena", "33. Stegmüller", "EN"],
+    ["24:01", "3-7", "g", "4. Elia Maddalena", "", ""],
+    ["25:01", "3-8", "g", "22. Paolo Bianchetti", "", ""],
+    ["34:33", "3-9", "g", "4. Elia Maddalena", "", ""],
+    ["35:35", "4-9", "h", "11. Christian Frei", "10. Gretener", ""],
+    ["38:11", "4-10", "g", "33. Riccardo Stegmüller", "", ""],
+    ["38:42", "4-11", "g", "7. Gioele Maddalena", "9. Rota", "EN"]
+   ]
+  },
+  {
+   "id": 117723,
+   "zeit": "15:25",
+   "heim": "UHC Wehntal Regensdorf",
+   "gast": "White Horse Lengnau",
+   "resultat": [5, 6],
+   "schiedsrichter": "Remo Pfister",
+   "strafen": [
+    ["09:35", "g", "11. Valentin Müller", "Repeated offenses, 2 min"],
+    ["22:00", "h", "14. Saharit Khamla", "Play without a stick, 2 min"],
+    ["28:07", "g", "11. Valentin Müller", "Obstruction, 2 min"],
+    ["31:18", "h", "47. Maurus Hänni", "Hit, 2 min"],
+    ["33:06", "h", "12. Maurus Mathis", "Incorrect distance, 2 min"]
+   ],
+   "tore": [
+    ["00:32", "0-1", "g", "11. Valentin Müller", "10. Heule", ""],
+    ["10:01", "1-1", "h", "88. Janis Marty", "12. Mathis", "PP"],
+    ["16:20", "1-2", "g", "66. Karl Laube", "26. Spaltenstein", ""],
+    ["16:20", "2-2", "h", "87. Daniel Seibold", "", ""],
+    ["20:00", "3-2", "h", "88. Janis Marty", "12. Mathis", ""],
+    ["23:00", "3-3", "g", "9. Julian Müller", "42. Müller", "PP"],
+    ["25:17", "4-3", "h", "3. Lionel Egger", "47. Hänni", ""],
+    ["30:02", "5-3", "h", "87. Daniel Seibold", "21. Joc", "PP"],
+    ["31:22", "5-4", "g", "11. Valentin Müller", "9. Müller", "PP"],
+    ["33:49", "5-5", "g", "11. Valentin Müller", "9. Müller", "PP"],
+    ["34:25", "5-6", "g", "9. Julian Müller", "66. Laube", ""]
+   ]
+  },
+  {
+   "id": 117634,
+   "zeit": "16:20",
+   "heim": "Richenthal Cannibals",
+   "gast": "TV Mellingen",
+   "resultat": [1, 7],
+   "schiedsrichter": "Jonas Egger",
+   "strafen": [
+    ["06:29", "h", "11. André Häberli", "Incorrect distance, 2 min"],
+    ["16:25", "g", "6. Tobias Jenni", "Hit, 2 min"]
+   ],
+   "tore": [
+    ["11:30", "0-1", "g", "10. Simon Gretener", "11. Frei", ""],
+    ["12:42", "0-2", "g", "77. Robin Gretener", "", ""],
+    ["15:38", "0-3", "g", "10. Simon Gretener", "12. Bächtiger", ""],
+    ["27:17", "0-4", "g", "17. Roger Wüst", "28. Alder", ""],
+    ["34:13", "0-5", "g", "11. Christian Frei", "", ""],
+    ["36:57", "0-6", "g", "22. Joel Vogler", "24. Wüst", ""],
+    ["38:07", "1-6", "h", "5. Janosch Müller", "9. Eggerschwiler", "WG"],
+    ["38:17", "1-7", "g", "11. Christian Frei", "12. Bächtiger", ""]
+   ]
+  },
+  {
+   "id": 117635,
+   "zeit": "17:15",
+   "heim": "UHC Wehntal Regensdorf",
+   "gast": "UH Vallemaggia",
+   "resultat": [9, 4],
+   "schiedsrichter": "Remo Pfister",
+   "strafen": [
+    ["37:26", "g", "33. Riccardo Stegmüller", "Hit, 2 min"]
+   ],
+   "tore": [
+    ["03:13", "1-0", "h", "17. Jan Keller", "87. Seibold", ""],
+    ["03:32", "2-0", "h", "3. Lionel Egger", "24. Joc", ""],
+    ["11:22", "3-0", "h", "3. Lionel Egger", "24. Joc", ""],
+    ["16:34", "4-0", "h", "47. Maurus Hänni", "24. Joc", ""],
+    ["21:23", "5-0", "h", "17. Jan Keller", "87. Seibold", ""],
+    ["23:50", "6-0", "h", "3. Lionel Egger", "47. Hänni", ""],
+    ["26:17", "6-1", "g", "4. Elia Maddalena", "", ""],
+    ["29:56", "6-2", "g", "8. Matteo Donati", "Bianchetti", ""],
+    ["33:56", "6-3", "g", "4. Elia Maddalena", "7. Maddalena", "WG"],
+    ["34:07", "7-3", "h", "24. Nicolas Joc", "", ""],
+    ["37:40", "8-3", "h", "22. Philipp Lätsch", "12. Mathis", "PP"],
+    ["39:05", "8-4", "g", "7. Gioele Maddalena", "4. Maddalena", ""],
+    ["39:45", "9-4", "h", "24. Nicolas Joc", "", "EN"]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,294 @@
+{
+ "quelle": "Abgelesen am 2026-12-01 aus Bildschirmfotos der Spielberichte (Match facts) auf myapp.swissunihockey.ch",
+ "liga": "2. Liga KF Männer Liga Gruppe 3 2026/27",
+ "runde": 4,
+ "datum": "2026-11-15",
+ "ort": "Kalofenhalle, Grosswangen",
+ "veranstalter": "Unihockey TV Grosswangen",
+ "hinweis": "tore: [Zeit, Stand Heim-Gast, Seite (h = Heim, g = Gast), Torschuetze, Assist, Zusatz]. PS = Penalty, EN = leeres Tor. Im Spiel Vallemaggia - Spreitenbach nennt die Torfolge der App nur 10 der 11 Tore (4:6 statt 4:7); das Resultat 4:7 steht im Kopf und passt zur offiziellen Tabelle.",
+ "spiele": [
+  {
+   "id": null,
+   "zeit": "09:00",
+   "heim": "White Horse Lengnau",
+   "gast": "UHC Pinguin Schötz",
+   "resultat": [4, 7],
+   "schiedsrichter": "Silvan Eichholzer",
+   "strafen": [
+    ["34:00", "g", "4. Lukas Renggli", "Hit, 2 min"]
+   ],
+   "tore": [
+    ["05:03", "0-1", "g", "51. Joël Kaufmann", "", ""],
+    ["06:46", "0-2", "g", "54. Janis Kaufmann", "", ""],
+    ["19:58", "1-2", "h", "42. Manuel Müller", "9. Müller", ""],
+    ["20:39", "1-3", "g", "30. Mischa Walthert", "", ""],
+    ["21:43", "1-4", "g", "51. Joël Kaufmann", "83. Leupi", ""],
+    ["22:08", "2-4", "h", "9. Julian Müller", "", ""],
+    ["25:28", "2-5", "g", "51. Joël Kaufmann", "", ""],
+    ["26:03", "3-5", "h", "42. Manuel Müller", "", ""],
+    ["32:19", "3-6", "g", "51. Joël Kaufmann", "", ""],
+    ["34:34", "4-6", "h", "9. Julian Müller", "", ""],
+    ["37:13", "4-7", "g", "30. Mischa Walthert", "47. Meyer", ""]
+   ]
+  },
+  {
+   "id": null,
+   "zeit": "09:55",
+   "heim": "UH Vallemaggia",
+   "gast": "STV Spreitenbach",
+   "resultat": [4, 7],
+   "schiedsrichter": "Laurent Killias",
+   "fehlende_tore": {
+    "g": 1
+   },
+   "strafen": [
+    ["23:20", "g", "17. Luca Ardüser", "Hit, 2 min"],
+    ["35:31", "g", "16. Dominic Irniger", "Hit, 2 min"]
+   ],
+   "tore": [
+    ["00:57", "0-1", "g", "56. Levin Wacker", "", ""],
+    ["02:16", "0-2", "g", "46. Simone Sanchi", "", ""],
+    ["06:29", "0-3", "g", "56. Levin Wacker", "25. Meier", ""],
+    ["08:10", "0-4", "g", "56. Levin Wacker", "", ""],
+    ["12:33", "0-5", "g", "4. Marius Zurkinden", "25. Meier", ""],
+    ["16:05", "1-5", "h", "7. Gioele Maddalena", "4. Maddalena", ""],
+    ["17:46", "2-5", "h", "37. Abram Maddalena", "", ""],
+    ["28:35", "3-5", "h", "4. Elia Maddalena", "32. Pellanda", ""],
+    ["35:54", "3-6", "g", "5. Tobias Dux", "56. Wacker", ""],
+    ["38:39", "4-6", "h", "4. Elia Maddalena", "33. Stegmüller", ""]
+   ]
+  },
+  {
+   "id": null,
+   "zeit": "10:50",
+   "heim": "Richenthal Cannibals",
+   "gast": "White Horse Lengnau",
+   "resultat": [5, 12],
+   "schiedsrichter": "Silvan Eichholzer",
+   "strafen": [
+    ["00:35", "h", "9. Virgile Eggerschwiler", "Hit, 2 min"],
+    ["26:37", "h", "9. Virgile Eggerschwiler", "Hit, 2 min"],
+    ["32:03", "g", "55. Gabriel Müller", "Hit, 2 min"],
+    ["40:00", "g", "91. Niklaus Rey", "Hit, 2 min"]
+   ],
+   "tore": [
+    ["01:52", "0-1", "g", "67. Michael Kloter", "", ""],
+    ["03:17", "0-2", "g", "42. Manuel Müller", "9. Müller", ""],
+    ["03:34", "0-3", "g", "67. Michael Kloter", "11. Müller", ""],
+    ["05:04", "0-4", "g", "10. Daniel Heule", "42. Müller", ""],
+    ["10:20", "0-5", "g", "10. Daniel Heule", "9. Müller", ""],
+    ["11:12", "1-5", "h", "9. Virgile Eggerschwiler", "", "PS"],
+    ["14:22", "2-5", "h", "7. Stefan Jodl", "11. Häberli", ""],
+    ["14:38", "3-5", "h", "10. Lukas Wüest", "11. Häberli", ""],
+    ["19:19", "3-6", "g", "10. Daniel Heule", "", ""],
+    ["22:39", "3-7", "g", "9. Julian Müller", "", ""],
+    ["24:46", "3-8", "g", "9. Julian Müller", "", ""],
+    ["27:58", "3-9", "g", "67. Michael Kloter", "", ""],
+    ["32:37", "3-10", "g", "9. Julian Müller", "", ""],
+    ["33:29", "3-11", "g", "11. Valentin Müller", "55. Müller", ""],
+    ["37:39", "3-12", "g", "55. Gabriel Müller", "67. Kloter", ""],
+    ["40:00", "4-12", "h", "9. Virgile Eggerschwiler", "", ""],
+    ["40:00", "5-12", "h", "7. Stefan Jodl", "", ""]
+   ]
+  },
+  {
+   "id": null,
+   "zeit": "11:45",
+   "heim": "UH Vallemaggia",
+   "gast": "UHC Pinguin Schötz",
+   "resultat": [3, 10],
+   "schiedsrichter": "Raphael Ochsenbein",
+   "tore": [
+    ["02:15", "0-1", "g", "47. Ueli Meyer", "", ""],
+    ["03:55", "0-2", "g", "4. Lukas Renggli", "", ""],
+    ["04:56", "0-3", "g", "83. Marvin Leupi", "", ""],
+    ["10:16", "0-4", "g", "47. Ueli Meyer", "", ""],
+    ["20:59", "0-5", "g", "4. Lukas Renggli", "", ""],
+    ["22:14", "0-6", "g", "18. Jascha Setz", "", ""],
+    ["24:45", "0-7", "g", "47. Ueli Meyer", "", ""],
+    ["26:02", "0-8", "g", "6. Luca Walthert", "", ""],
+    ["28:03", "1-8", "h", "7. Gioele Maddalena", "", ""],
+    ["31:30", "2-8", "h", "7. Gioele Maddalena", "", ""],
+    ["34:38", "2-9", "g", "18. Jascha Setz", "", ""],
+    ["36:30", "3-9", "h", "4. Elia Maddalena", "", ""],
+    ["39:55", "3-10", "g", "6. Luca Walthert", "", ""]
+   ]
+  },
+  {
+   "id": null,
+   "zeit": "12:40",
+   "heim": "TV Mellingen",
+   "gast": "STV Spreitenbach",
+   "resultat": [6, 3],
+   "schiedsrichter": "Laurent Killias",
+   "strafen": [
+    ["06:00", "h", "10. Simon Gretener", "Tackle/Tripping, 2 min"],
+    ["07:09", "g", "17. Luca Ardüser", "Hooking, 2+2 min"],
+    ["19:54", "h", "77. Robin Gretener", "Hit, 2 min"],
+    ["29:25", "g", "17. Luca Ardüser", "Hit, 2 min"],
+    ["32:27", "h", "17. Roger Wüst", "Reckless physical play, 2+2 min"],
+    ["35:06", "g", "31. Marcel Heymann", "Obstruction, 2 min"],
+    ["35:24", "h", "28. Arunava Alder", "Holding, 2 min"]
+   ],
+   "tore": [
+    ["06:20", "0-1", "g", "56. Levin Wacker", "4. Zurkinden", ""],
+    ["10:20", "1-1", "h", "24. Michel Wüst", "6. Jenni", ""],
+    ["18:00", "2-1", "h", "17. Roger Wüst", "", ""],
+    ["18:50", "2-2", "g", "25. Cyrill Meier", "56. Wacker", ""],
+    ["21:55", "3-2", "h", "7. Joel Koller", "", ""],
+    ["27:30", "4-2", "h", "24. Michel Wüst", "", "PS"],
+    ["37:00", "5-2", "h", "7. Joel Koller", "", ""],
+    ["37:48", "6-2", "h", "Unknown", "", ""],
+    ["38:50", "6-3", "g", "5. Tobias Dux", "", ""]
+   ]
+  },
+  {
+   "id": null,
+   "zeit": "13:35",
+   "heim": "Richenthal Cannibals",
+   "gast": "UHC Wygorazzi Wyssachen",
+   "resultat": [10, 6],
+   "schiedsrichter": "Raphael Ochsenbein",
+   "strafen": [
+    ["13:08", "h", "9. Virgile Eggerschwiler", "Incorrect distance, 2 min"]
+   ],
+   "tore": [
+    ["01:15", "1-0", "h", "7. Stefan Jodl", "", ""],
+    ["04:23", "1-1", "g", "8. Beat Lüthi", "", ""],
+    ["07:35", "2-1", "h", "9. Virgile Eggerschwiler", "", ""],
+    ["09:55", "3-1", "h", "13. Emmanuel Schärli", "9. Eggerschwiler", ""],
+    ["11:03", "4-1", "h", "10. Lukas Wüest", "", ""],
+    ["11:42", "4-2", "g", "77. Rafael Moser", "8. Lüthi", ""],
+    ["16:14", "4-3", "g", "17. Raphael Schüpbach", "77. Moser", ""],
+    ["18:20", "5-3", "h", "10. Lukas Wüest", "", ""],
+    ["18:56", "6-3", "h", "9. Virgile Eggerschwiler", "13. Schärli", ""],
+    ["21:51", "6-4", "g", "17. Raphael Schüpbach", "", ""],
+    ["27:40", "6-5", "g", "88. Lukas Leuenberger", "", ""],
+    ["32:00", "7-5", "h", "5. Janosch Müller", "9. Eggerschwiler", ""],
+    ["35:00", "8-5", "h", "9. Virgile Eggerschwiler", "5. Müller", ""],
+    ["37:00", "9-5", "h", "13. Emmanuel Schärli", "31. Mazrekaj", ""],
+    ["39:20", "10-5", "h", "7. Stefan Jodl", "", "EN"],
+    ["39:35", "10-6", "g", "84. Cyrill Mühle", "", ""]
+   ]
+  },
+  {
+   "id": null,
+   "zeit": "14:30",
+   "heim": "Unihockey TV Grosswangen",
+   "gast": "UHC Wehntal Regensdorf",
+   "resultat": [7, 7],
+   "schiedsrichter": "Sebastian Schäfer",
+   "strafen": [
+    ["38:21", "g", "12. Maurus Mathis", ""]
+   ],
+   "tore": [
+    ["06:20", "1-0", "h", "46. Kilian Hodel", "", "PS"],
+    ["09:18", "2-0", "h", "46. Kilian Hodel", "", ""],
+    ["11:04", "3-0", "h", "46. Kilian Hodel", "21. Ziswiler", ""],
+    ["15:10", "4-0", "h", "46. Kilian Hodel", "", ""],
+    ["16:59", "4-1", "g", "44. Janis M", "87. Seibold", ""],
+    ["19:40", "4-2", "g", "88. Janis Marty", "22. Lätsch", ""],
+    ["21:02", "5-2", "h", "46. Kilian Hodel", "21. Ziswiler", ""],
+    ["23:50", "5-3", "g", "22. Philipp Lätsch", "", ""],
+    ["25:59", "5-4", "g", "44. Janis M", "", ""],
+    ["28:36", "6-4", "h", "21. Luca Ziswiler", "", ""],
+    ["30:03", "6-5", "g", "24. Nicolas Joc", "", ""],
+    ["31:26", "6-6", "g", "22. Philipp Lätsch", "", ""],
+    ["32:04", "7-6", "h", "21. Luca Ziswiler", "", ""],
+    ["32:09", "7-7", "g", "Unknown", "", ""]
+   ]
+  },
+  {
+   "id": null,
+   "zeit": "15:25",
+   "heim": "R.Z. Merenschwand",
+   "gast": "TV Mellingen",
+   "resultat": [6, 4],
+   "schiedsrichter": "Luis Bichsel",
+   "strafen": [
+    ["25:56", "g", "98. Silvan Herzig", "Pushing, 2 min"],
+    ["32:31", "h", "59. Marco Bachmann", "Lying play, 2 min"]
+   ],
+   "tore": [
+    ["05:39", "1-0", "h", "59. Marco Bachmann", "27. Meier", ""],
+    ["07:17", "2-0", "h", "99. Julian Niederberger", "88. Keusch", ""],
+    ["09:13", "2-1", "g", "7. Joel Koller", "", ""],
+    ["12:24", "3-1", "h", "99. Julian Niederberger", "88. Keusch", ""],
+    ["13:33", "3-2", "g", "25. Michel Wüst", "13. Forss", ""],
+    ["23:01", "3-3", "g", "25. Michel Wüst", "8. Wyss", ""],
+    ["26:04", "4-3", "h", "22. Fabian Gürber", "", ""],
+    ["31:47", "5-3", "h", "59. Marco Bachmann", "8. Bosio", ""],
+    ["36:55", "6-3", "h", "10. Tobias Stierli", "", ""],
+    ["39:01", "6-4", "g", "25. Michel Wüst", "6. Jenni", ""]
+   ]
+  },
+  {
+   "id": null,
+   "zeit": "16:20",
+   "heim": "Unihockey TV Grosswangen",
+   "gast": "UHC Wygorazzi Wyssachen",
+   "resultat": [6, 5],
+   "schiedsrichter": "Sebastian Schäfer",
+   "strafen": [
+    ["10:21", "g", "8. Beat Lüthi", "Hit, 2 min"],
+    ["24:25", "g", "8. Beat Lüthi", "Hit, 2 min"],
+    ["27:41", "g", "32. Nils Nyffenegger", "Incorrect substitution, 2 min"]
+   ],
+   "tore": [
+    ["05:40", "1-0", "h", "46. Kilian Hodel", "", ""],
+    ["09:15", "2-0", "h", "34. Tim Lampart", "46. Hodel", ""],
+    ["13:23", "2-1", "g", "8. Beat Lüthi", "", ""],
+    ["14:05", "2-2", "g", "84. Cyrill Mühle", "", ""],
+    ["15:25", "2-3", "g", "77. Rafael Moser", "", ""],
+    ["19:04", "3-3", "h", "22. Jonas Hodel", "17. Lagler", ""],
+    ["22:59", "3-4", "g", "13. Mathias Geissbühler", "", ""],
+    ["23:39", "4-4", "h", "34. Tim Lampart", "46. Hodel", ""],
+    ["29:03", "5-4", "h", "17. Yves Lagler", "46. Hodel", ""],
+    ["30:22", "6-4", "h", "22. Jonas Hodel", "17. Lagler", ""],
+    ["36:00", "6-5", "g", "8. Beat Lüthi", "", ""]
+   ]
+  },
+  {
+   "id": null,
+   "zeit": "17:15",
+   "heim": "R.Z. Merenschwand",
+   "gast": "UHC Wehntal Regensdorf",
+   "resultat": [4, 12],
+   "schiedsrichter": "Luis Bichsel",
+   "tore": [
+    ["01:35", "0-1", "g", "17. Jan Keller", "", ""],
+    ["10:02", "0-2", "g", "3. Lionel Egger", "24. Joc", ""],
+    ["12:33", "0-3", "g", "44. Janis M", "87. Seibold", ""],
+    ["13:08", "1-3", "h", "88. Levin Keusch", "", ""],
+    ["14:31", "2-3", "h", "10. Tobias Stierli", "22. Gürber", ""],
+    ["15:26", "3-3", "h", "96. Justin Marty", "", ""],
+    ["17:44", "3-4", "g", "88. Janis Marty", "12. Mathis", ""],
+    ["18:11", "4-4", "h", "88. Levin Keusch", "", ""],
+    ["20:45", "4-5", "g", "88. Janis Marty", "", ""],
+    ["21:01", "4-6", "g", "24. Nicolas Joc", "", ""],
+    ["22:37", "4-7", "g", "87. Daniel Seibold", "", ""],
+    ["24:02", "4-8", "g", "88. Janis Marty", "", ""],
+    ["30:53", "4-9", "g", "47. Maurus Hänni", "", ""],
+    ["37:21", "4-10", "g", "12. Maurus Mathis", "", ""],
+    ["38:15", "4-11", "g", "3. Lionel Egger", "", ""],
+    ["39:29", "4-12", "g", "88. Janis Marty", "", ""]
+   ]
+  }
+ ],
+ "tabelle_offiziell": {
+  "stand": "nach 8 Spielen, Bildschirmfoto Standings vom 2026-12-01",
+  "spalten": ["Rang", "Team", "Sp", "Diff", "P", "Tore", "Gegentore", "S", "U", "N"],
+  "zeilen": [
+   [1, "UHC Wehntal Regensdorf", 8, 36, 13, 68, 32, 6, 1, 1],
+   [2, "UHC Pinguin Schötz", 8, 27, 12, 60, 33, 6, 0, 2],
+   [3, "White Horse Lengnau", 8, 5, 10, 52, 47, 5, 0, 3],
+   [4, "Richenthal Cannibals", 8, -4, 8, 57, 61, 4, 0, 4],
+   [5, "UH Vallemaggia", 8, -10, 8, 50, 60, 4, 0, 4],
+   [6, "Unihockey TV Grosswangen", 8, -4, 7, 46, 50, 3, 1, 4],
+   [7, "STV Spreitenbach", 8, -12, 7, 37, 49, 3, 1, 4],
+   [8, "UHC Wygorazzi Wyssachen", 8, -6, 5, 46, 52, 2, 1, 5],
+   [9, "R.Z. Merenschwand", 8, -12, 5, 48, 60, 2, 1, 5],
+   [10, "TV Mellingen", 8, -20, 5, 33, 53, 2, 1, 5]
+  ]
+ }
+}
